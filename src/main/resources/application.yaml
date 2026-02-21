@@ -1,0 +1,46 @@
+# ================================================================
+# CONCEPT: Spring Boot Configuration
+# CONCEPT: Microservices Architecture — app name, port; Eureka client
+# CONCEPT: MySQL — datasource URL
+# CONCEPT: Hibernate ORM — ddl-auto, show-sql
+# CONCEPT: Eureka Service Discovery — defaultZone
+# CONCEPT: JWT Authentication — secret, expiration
+# CONCEPT: Logger — logging level
+# ================================================================
+
+spring:
+  application:
+    name: SLM1.1
+  datasource:
+    url: jdbc:mysql://localhost:3306/library_books
+    username: root
+    password: Root123$
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 8084
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+jwt:
+  # Min 32 chars for HMAC-SHA256. Override with JWT_SECRET in production.
+  secret: ${JWT_SECRET:defaultSecretKeyForDemoOnlyChangeInProduction32Chars}
+  expiration: 86400000
+
+logging:
+  level:
+    com.LibraryManagement: DEBUG
+
+# Swagger / OpenAPI — limit scan to avoid 500 on /v3/api-docs
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  packages-to-scan: com.LibraryManagement.SLM11.Controller
+  paths-to-match: /api/**
+

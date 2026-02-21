@@ -1,0 +1,55 @@
+<div class="card">
+  <h2 class="card-title">Books</h2>
+  <p ng-show="apiError" class="alert alert-error">{{ apiError }}</p>
+  <form ng-submit="addBook()">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" ng-model="newBook.title" placeholder="Book title" required />
+      </div>
+      <div class="form-group">
+        <label>Author</label>
+        <input type="text" ng-model="newBook.author" placeholder="Author" required />
+      </div>
+      <div class="form-group">
+        <label>ISBN</label>
+        <input type="text" ng-model="newBook.isbn" placeholder="9780132350884" required />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <input type="text" ng-model="newBook.category" placeholder="Fiction / Science / Technology" />
+      </div>
+      <div class="form-group">
+        <label>&nbsp;</label>
+        <button type="submit" class="btn btn-primary">Add Book</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h3 class="card-title">All Books</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>ISBN</th>
+          <th>Category</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="book in books">
+          <td>{{ book.id }}</td>
+          <td>{{ book.title }}</td>
+          <td>{{ book.author }}</td>
+          <td>{{ book.isbn }}</td>
+          <td>{{ book.category || '—' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p ng-show="books.length === 0 && !apiError" class="list-empty">No books yet. Add one above.</p>
+</div>

@@ -1,0 +1,43 @@
+<div class="card">
+  <h2 class="card-title">My borrowed books (deadlines)</h2>
+  <p ng-show="apiError" class="alert alert-error">{{ apiError }}</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Book</th>
+          <th>ISBN</th>
+          <th>Borrow date</th>
+          <th>Due date (deadline)</th>
+          <th>Returned</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="b in myBorrows">
+          <td>{{ b.book && b.book.title }}</td>
+          <td>{{ b.book && b.book.isbn }}</td>
+          <td>{{ b.borrowDate }}</td>
+          <td>{{ b.dueDate }}</td>
+          <td>{{ b.returned ? 'Yes' : 'No' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p ng-show="myBorrows.length === 0 && !apiError" class="list-empty">You have no borrows.</p>
+</div>
+
+<div class="card">
+  <h3 class="card-title">Library pass renewal date</h3>
+  <p ng-show="passInfo" style="font-size: 1.05rem;">Your library pass renews on: <strong>{{ passInfo.libraryPassRenewalDate || 'Not set' }}</strong></p>
+  <p ng-show="passError" class="alert alert-error">{{ passError }}</p>
+</div>
+
+<div class="card">
+  <h3 class="card-title">New arrivals</h3>
+  <ul style="list-style: none; padding: 0;">
+    <li ng-repeat="b in newArrivals" style="padding: 0.5rem 0; border-bottom: 1px solid var(--border);">
+      <strong>{{ b.title }}</strong> — {{ b.author }} ({{ b.isbn }})
+    </li>
+  </ul>
+  <p ng-show="newArrivals.length === 0 && !apiError" class="list-empty">No new arrivals.</p>
+</div>

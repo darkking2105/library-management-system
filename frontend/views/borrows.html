@@ -1,0 +1,64 @@
+<div class="card">
+  <h2 class="card-title">Borrow a book</h2>
+  <p ng-show="apiError" class="alert alert-error">{{ apiError }}</p>
+  <form ng-submit="borrowBook()">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Student</label>
+        <select ng-model="borrowForm.studentId" required>
+          <option value="">— Select student —</option>
+          <option ng-repeat="s in students" value="{{ s.id }}">{{ s.name }} (ID: {{ s.id }})</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Book (by ISBN)</label>
+        <select ng-model="borrowForm.isbn" required>
+          <option value="">— Select book —</option>
+          <option ng-repeat="b in books" value="{{ b.isbn }}">{{ b.title }} — {{ b.isbn }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>&nbsp;</label>
+        <button type="submit" class="btn btn-primary">Borrow</button>
+      </div>
+    </div>
+  </form>
+  <p ng-show="borrowMessage" class="alert" ng-class="borrowSuccess ? 'alert-success' : 'alert-error'" style="margin-top: 0.5rem;">{{ borrowMessage }}</p>
+</div>
+
+<div class="card">
+  <h3 class="card-title">Borrow records</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student</th>
+          <th>Book</th>
+          <th>Borrow date</th>
+          <th>Due date</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="b in borrows">
+          <td>{{ b.id }}</td>
+          <td>{{ b.student && b.student.name }} ({{ b.student && b.student.id }})</td>
+          <td>{{ b.book && b.book.title }} ({{ b.book && b.book.isbn }})</td>
+          <td>{{ b.borrowDate }}</td>
+          <td>{{ b.dueDate }}</td>
+          <td>
+            <span class="badge" ng-class="b.returned ? 'badge-returned' : 'badge-active'">
+              {{ b.returned ? 'Returned' : 'Active' }}
+            </span>
+          </td>
+          <td>
+            <button type="button" class="btn btn-secondary" ng-click="returnBook(b.id)" ng-disabled="b.returned">Return</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p ng-show="borrows.length === 0 && !apiError" class="list-empty">No borrow records yet.</p>
+</div>

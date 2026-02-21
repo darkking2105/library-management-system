@@ -1,0 +1,33 @@
+<div class="card">
+  <h2 class="card-title">Speculation / reference books (keep in library)</h2>
+  <p ng-show="apiError" class="alert alert-error">{{ apiError }}</p>
+  <p style="color: var(--text-muted); margin-bottom: 1rem;">Mark books as reference-only so they cannot be borrowed and stay in the library.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>ISBN</th>
+          <th>Reference only</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="b in books">
+          <td>{{ b.id }}</td>
+          <td>{{ b.title }}</td>
+          <td>{{ b.author }}</td>
+          <td>{{ b.isbn }}</td>
+          <td>{{ b.referenceOnly ? 'Yes' : 'No' }}</td>
+          <td>
+            <button type="button" class="btn btn-secondary" ng-click="toggleSpeculation(b)">
+              {{ b.referenceOnly ? 'Allow loan' : 'Keep in library' }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

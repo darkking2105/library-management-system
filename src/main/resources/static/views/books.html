@@ -1,0 +1,12 @@
+<!-- CONCEPT: AngularJS — ng-repeat, ng-model (two-way binding), ng-click; API Integration -->
+<h2>Books</h2>
+<form>
+  <input ng-model="newBook.title" placeholder="Title" />
+  <input ng-model="newBook.author" placeholder="Author" />
+  <input ng-model="newBook.isbn" placeholder="ISBN" />
+  <input ng-model="newBook.category" placeholder="Category" />
+  <button type="button" ng-click="addBook()">Add Book</button>
+</form>
+<ul>
+  <li ng-repeat="book in books">{{ book.title }} — {{ book.author }} ({{ book.isbn }})</li>
+</ul>

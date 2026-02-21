@@ -1,0 +1,12 @@
+{
+  "name": "library-frontend",
+  "version": "1.0.0",
+  "description": "AngularJS frontend for Library Management (separate folder)",
+  "scripts": {
+    "start": "npx serve -l 3000",
+    "serve": "npx serve -l 3000"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}

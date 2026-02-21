@@ -1,0 +1,40 @@
+<div class="card">
+  <h2 class="card-title">Admin Dashboard</h2>
+  <p ng-show="apiError" class="alert alert-error">{{ apiError }}</p>
+  <div ng-show="dashboard" style="margin-bottom: 1.5rem;">
+    <p style="font-size: 1.1rem;"><strong>Total books:</strong> {{ dashboard.totalBooks }}</p>
+    <p style="font-size: 1.1rem;"><strong>Total books borrowed (records):</strong> {{ dashboard.totalBorrowed }}</p>
+  </div>
+  <h3 class="card-title">Borrower details</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Borrow ID</th>
+          <th>Borrower name</th>
+          <th>Borrower email</th>
+          <th>Student ID</th>
+          <th>Book title</th>
+          <th>ISBN</th>
+          <th>Borrow date</th>
+          <th>Due date</th>
+          <th>Returned</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="b in dashboard.borrowerDetails">
+          <td>{{ b.borrowId }}</td>
+          <td>{{ b.borrowerName }}</td>
+          <td>{{ b.borrowerEmail }}</td>
+          <td>{{ b.studentId }}</td>
+          <td>{{ b.bookTitle }}</td>
+          <td>{{ b.bookIsbn }}</td>
+          <td>{{ b.borrowDate }}</td>
+          <td>{{ b.dueDate }}</td>
+          <td>{{ b.returned ? 'Yes' : 'No' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p ng-show="dashboard && dashboard.borrowerDetails.length === 0" class="list-empty">No borrow records yet.</p>
+</div>
