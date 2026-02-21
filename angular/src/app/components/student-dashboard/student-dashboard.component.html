@@ -1,0 +1,125 @@
+<div class="card">
+  <h2 class="card-title">📋 My Library Dashboard</h2>
+  <p *ngIf="apiError" class="alert alert-error">{{ apiError }}</p>
+
+  <!-- Welcome Message -->
+  <div class="welcome-section" style="background: #f0f8ff; padding: 1rem; border-radius: 8px; margin-bottom: 2rem;">
+    <h3 style="margin: 0 0 0.5rem 0; color: var(--primary);">Welcome, {{ passInfo?.studentName || 'Student' }}!</h3>
+    <p style="margin: 0; color: var(--text-muted);">View your borrowed books and library pass information below.</p>
+  </div>
+
+  <!-- My Borrowed Books Section -->
+  <div class="section">
+    <h3 class="card-title">📚 My Borrowed Books</h3>
+    <p style="color: var(--text-muted); margin-bottom: 1rem;">
+      Track your borrowed books and their due dates. Please return books on time to avoid late fees.
+    </p>
+    
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Book Title</th>
+            <th>ISBN</th>
+            <th>Borrow Date</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Days Remaining</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let borrow of myBorrows" [class.overdue]="isOverdue(borrow)" [class.due-soon]="isDueSoon(borrow)">
+            <td><strong>{{ borrow.bookTitle || 'N/A' }}</strong></td>
+            <td>{{ borrow.isbn || borrow.bookIsbn || 'N/A' }}</td>
+            <td>{{ borrow.borrowDate | date:'MMM d, y' }}</td>
+            <td>{{ borrow.dueDate | date:'MMM d, y' }}</td>
+            <td>
+              <span *ngIf="borrow.returned" class="badge badge-returned">✓ Returned</span>
+              <span *ngIf="!borrow.returned && isOverdue(borrow)" class="badge badge-overdue">⚠ Overdue</span>
+              <span *ngIf="!borrow.returned && isDueSoon(borrow)" class="badge badge-due-soon">⏰ Due Soon</span>
+              <span *ngIf="!borrow.returned && !isOverdue(borrow) && !isDueSoon(borrow)" class="badge badge-active">📖 Active</span>
+            </td>
+            <td>
+              <span *ngIf="!borrow.returned">{{ getDaysRemaining(borrow) }}</span>
+              <span *ngIf="borrow.returned">-</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p *ngIf="myBorrows.length === 0" class="list-empty">
+      📚 You haven't borrowed any books yet. Visit the Books page to browse available titles!
+    </p>
+  </div>
+
+  <!-- Library Pass Section -->
+  <div class="section" style="margin-top: 2rem;">
+    <h3 class="card-title">🎫 Library Pass Information</h3>
+    <div class="pass-info-card" style="background: #e8f5e9; padding: 1.5rem; border-radius: 8px; border: 2px solid #4caf50;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+        <div>
+          <p style="margin: 0 0 0.5rem 0; color: var(--text-muted); font-size: 0.9rem;">Student Name</p>
+          <p style="margin: 0; font-size: 1.1rem; font-weight: 600;">{{ passInfo?.studentName || 'Loading...' }}</p>
+        </div>
+        <div>
+          <p style="margin: 0 0 0.5rem 0; color: var(--text-muted); font-size: 0.9rem;">Pass Renewal Date</p>
+          <p style="margin: 0; font-size: 1.1rem; font-weight: 600; color: var(--primary);">
+            {{ passInfo?.libraryPassRenewalDate ? (passInfo.libraryPassRenewalDate | date:'MMMM d, y') : 'Not set' }}
+          </p>
+        </div>
+      </div>
+      <div *ngIf="passInfo?.libraryPassRenewalDate" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #a5d6a7;">
+        <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+          <strong>Note:</strong> Please renew your library pass before the expiration date to continue borrowing books.
+        </p>
+      </div>
+    </div>
+    <p *ngIf="passError" class="alert alert-error" style="margin-top: 1rem;">{{ passError }}</p>
+  </div>
+
+  <!-- New Arrivals Section -->
+  <div class="section" style="margin-top: 2rem;">
+    <h3 class="card-title">✨ New Arrivals</h3>
+    <p style="color: var(--text-muted); margin-bottom: 1rem;">
+      Check out the latest books added to our library collection!
+    </p>
+    
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+            <th>Category</th>
+            <th>Available</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let book of newArrivals">
+            <td><strong>{{ book.title }}</strong></td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.isbn }}</td>
+            <td>{{ book.category }}</td>
+            <td>
+              <span *ngIf="book.available" class="badge badge-returned">✓ Available</span>
+              <span *ngIf="!book.available" class="badge badge-active">Borrowed</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p *ngIf="newArrivals.length === 0" class="list-empty">No new arrivals at the moment.</p>
+  </div>
+
+  <!-- Help Section -->
+  <div class="help-section" style="margin-top: 2rem; padding: 1rem; background: #fff3cd; border-radius: 8px; border: 1px solid #ffeaa7;">
+    <h4 style="margin: 0 0 0.5rem 0; color: #856404;">📖 Need Help?</h4>
+    <ul style="margin: 0; padding-left: 1.5rem; color: #856404;">
+      <li>To borrow a book, visit the <strong>Books</strong> page and contact a librarian</li>
+      <li>Return books on or before the due date to avoid late fees</li>
+      <li>Renew your library pass before it expires</li>
+      <li>Contact the library staff if you have any questions</li>
+    </ul>
+  </div>
+</div>

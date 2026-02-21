@@ -1,0 +1,91 @@
+<div class="card">
+  <h2 class="card-title">Students</h2>
+  <p *ngIf="apiError" class="alert alert-error">{{ apiError }}</p>
+  
+  <!-- Add Student Form - Only for Librarian/Admin -->
+  <div *ngIf="canManageStudents()">
+    <form (ngSubmit)="addStudent()" style="margin-bottom: 2rem;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; gap: 0.5rem; align-items: end;">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" [(ngModel)]="newStudent.name" name="name" placeholder="Student name" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" [(ngModel)]="newStudent.email" name="email" placeholder="Email" required />
+        </div>
+        <div class="form-group">
+          <label>Student ID</label>
+          <input type="text" [(ngModel)]="newStudent.studentId" name="studentId" placeholder="Student ID" />
+        </div>
+        <div class="form-group">
+          <label>Department</label>
+          <input type="text" [(ngModel)]="newStudent.department" name="department" placeholder="Department" />
+        </div>
+        <button type="submit" class="btn btn-primary">Add Student</button>
+      </div>
+    </form>
+
+    <!-- Edit Student Form - Only for Librarian/Admin -->
+    <div *ngIf="editingStudent" class="card" style="background: #f0f8ff; margin-bottom: 2rem; padding: 1rem;">
+      <h3 class="card-title">Edit Student</h3>
+      <form (ngSubmit)="updateStudent()">
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto auto; gap: 0.5rem; align-items: end;">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" [(ngModel)]="editingStudent.name" name="editName" placeholder="Student name" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" [(ngModel)]="editingStudent.email" name="editEmail" placeholder="Email" required />
+          </div>
+          <div class="form-group">
+            <label>Student ID</label>
+            <input type="text" [(ngModel)]="editingStudent.studentId" name="editStudentId" placeholder="Student ID" />
+          </div>
+          <div class="form-group">
+            <label>Department</label>
+            <input type="text" [(ngModel)]="editingStudent.department" name="editDepartment" placeholder="Department" />
+          </div>
+          <button type="submit" class="btn btn-primary">Update</button>
+          <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Access Restriction Message for Students -->
+  <div *ngIf="!canManageStudents()" class="alert" style="background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; margin-bottom: 1rem;">
+    <strong>ℹ️ View Only:</strong> Only Librarians and Admins can add, edit, or delete students.
+  </div>
+
+  <!-- Students Table -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Student ID</th>
+          <th>Department</th>
+          <th *ngIf="canManageStudents()">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of students">
+          <td>{{ student.id }}</td>
+          <td>{{ student.name }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.studentId }}</td>
+          <td>{{ student.department }}</td>
+          <td *ngIf="canManageStudents()">
+            <button class="btn btn-primary" (click)="editStudent(student)" style="margin-right: 0.5rem;">Edit</button>
+            <button class="btn btn-danger" (click)="deleteStudent(student.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p *ngIf="students.length === 0" class="list-empty">No students yet.</p>
+</div>

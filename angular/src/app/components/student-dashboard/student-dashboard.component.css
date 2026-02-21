@@ -1,0 +1,67 @@
+/* Student dashboard specific styles */
+
+.section {
+  margin-bottom: 2rem;
+}
+
+.welcome-section h3 {
+  font-size: 1.3rem;
+}
+
+/* Badge styles for borrow status */
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-returned {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.badge-active {
+  background: #fff4e5;
+  color: #b35c00;
+}
+
+.badge-overdue {
+  background: #fdecea;
+  color: #c45c4a;
+}
+
+.badge-due-soon {
+  background: #fff3cd;
+  color: #856404;
+}
+
+/* Row highlighting for overdue/due soon */
+tr.overdue {
+  background: #fdecea !important;
+}
+
+tr.due-soon {
+  background: #fff3cd !important;
+}
+
+/* Pass info card */
+.pass-info-card {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Help section */
+.help-section h4 {
+  font-size: 1rem;
+}
+
+.help-section ul {
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.help-section li {
+  margin-bottom: 0.3rem;
+}

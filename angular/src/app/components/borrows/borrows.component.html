@@ -1,0 +1,72 @@
+<div class="card">
+  <h2 class="card-title">Borrow Books</h2>
+  <p *ngIf="apiError" class="alert alert-error">{{ apiError }}</p>
+  
+  <!-- Info message for students -->
+  <div *ngIf="!canManageBorrows()" class="alert" style="background-color: #e3f2fd; color: #1976d2; padding: 1rem; margin-bottom: 1rem; border-radius: 4px; border-left: 4px solid #1976d2;">
+    ℹ️ View Only: Only Librarians and Admins can create borrow records and return books.
+  </div>
+  
+  <!-- Borrow Form - Only for Librarian/Admin -->
+  <form *ngIf="canManageBorrows()" (ngSubmit)="borrowBook()" style="margin-bottom: 2rem;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.5rem; align-items: end;">
+      <div class="form-group">
+        <label>Student</label>
+        <select [(ngModel)]="borrowForm.studentId" name="studentId" required>
+          <option value="0">Select student</option>
+          <option *ngFor="let student of students" [value]="student.id">
+            {{ student.name }} ({{ student.email }})
+          </option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Book (ISBN)</label>
+        <select [(ngModel)]="borrowForm.isbn" name="isbn" required>
+          <option value="">Select book</option>
+          <option *ngFor="let book of books" [value]="book.isbn">
+            {{ book.title }} - {{ book.isbn }}
+          </option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Borrow</button>
+    </div>
+  </form>
+
+  <p *ngIf="borrowMessage && canManageBorrows()" [class]="borrowSuccess ? 'alert alert-success' : 'alert alert-error'">
+    {{ borrowMessage }}
+  </p>
+
+  <h3 class="card-title">Borrow Records</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student</th>
+          <th>Book</th>
+          <th>Borrow Date</th>
+          <th>Due Date</th>
+          <th>Returned</th>
+          <th *ngIf="canManageBorrows()">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let borrow of borrows">
+          <td>{{ borrow.id }}</td>
+          <td>{{ borrow.studentName || borrow.studentId }}</td>
+          <td>{{ borrow.bookTitle || borrow.isbn }}</td>
+          <td>{{ borrow.borrowDate }}</td>
+          <td>{{ borrow.dueDate }}</td>
+          <td>{{ borrow.returned ? 'Yes' : 'No' }}</td>
+          <td *ngIf="canManageBorrows()">
+            <button *ngIf="!borrow.returned" class="btn btn-primary" (click)="returnBook(borrow.id)">
+              Return
+            </button>
+            <span *ngIf="borrow.returned" style="color: #666;">-</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p *ngIf="borrows.length === 0" class="list-empty">No borrow records yet.</p>
+</div>

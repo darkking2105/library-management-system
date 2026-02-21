@@ -1,0 +1,119 @@
+/* Navigation user info styles */
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+  padding-left: 1rem;
+  border-left: 1px solid var(--border);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.85rem;
+}
+
+.user-role {
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.user-role.admin {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.user-role.librarian {
+  background: #f3e5f5;
+  color: #6a1b9a;
+}
+
+.user-role.student {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.user-email {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+}
+
+.logout-link {
+  color: var(--danger) !important;
+}
+
+.logout-link:hover {
+  background: rgba(196, 92, 74, 0.1) !important;
+}
+
+/* Navigation icons */
+.nav-icon {
+  margin-right: 0.3rem;
+  font-size: 1rem;
+}
+
+/* Footer user info */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-user {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer-user strong {
+  color: var(--primary);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .user-email {
+    display: none;
+  }
+  
+  .nav-icon {
+    margin-right: 0.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  
+  .nav-link {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+  }
+  
+  .nav-user {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+    padding-left: 0;
+    padding-top: 0.5rem;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+  
+  .user-info {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+  
+  .footer {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

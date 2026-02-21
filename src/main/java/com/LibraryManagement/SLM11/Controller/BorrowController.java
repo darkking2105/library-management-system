@@ -41,6 +41,7 @@ public class BorrowController {
     }
 
     @PutMapping("/{id}/return")
+    @Transactional
     public ResponseEntity<String> returnBook(@PathVariable Long id) {
         borrowService.returnBook(id);
         return ResponseEntity.ok("Book returned successfully");

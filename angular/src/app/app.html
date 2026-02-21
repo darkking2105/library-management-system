@@ -1,0 +1,70 @@
+<div class="app">
+  <header class="header">
+    <div class="header-inner">
+      <a routerLink="/" class="logo">📚 Library</a>
+      <nav class="nav">
+        <!-- Always visible links -->
+        <a routerLink="/" class="nav-link" [class.active]="isActive('/')">
+          <span class="nav-icon">🏠</span> Home
+        </a>
+        <a routerLink="/books" class="nav-link" [class.active]="isActive('/books')">
+          <span class="nav-icon">📖</span> Books
+        </a>
+        <a routerLink="/students" class="nav-link" [class.active]="isActive('/students')">
+          <span class="nav-icon">👥</span> Students
+        </a>
+        <a routerLink="/borrows" class="nav-link" [class.active]="isActive('/borrows')">
+          <span class="nav-icon">📚</span> Borrow
+        </a>
+
+        <!-- Admin only -->
+        <a routerLink="/admin/dashboard" class="nav-link" [class.active]="isActive('/admin/dashboard')" 
+           *ngIf="isAdmin()">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+
+        <!-- Librarian and Admin -->
+        <a routerLink="/librarian/speculation" class="nav-link" [class.active]="isActive('/librarian/speculation')" 
+           *ngIf="canAccessSpeculation()">
+          <span class="nav-icon">🔖</span> Speculation
+        </a>
+
+        <!-- Student only -->
+        <a routerLink="/student/dashboard" class="nav-link" [class.active]="isActive('/student/dashboard')" 
+           *ngIf="isStudent()">
+          <span class="nav-icon">📋</span> My Books
+        </a>
+
+        <!-- Authentication links -->
+        <a routerLink="/login" class="nav-link" [class.active]="isActive('/login')" 
+           *ngIf="!isLoggedIn">
+          <span class="nav-icon">🔐</span> Login
+        </a>
+        
+        <!-- User info and logout -->
+        <div class="nav-user" *ngIf="isLoggedIn">
+          <span class="user-info">
+            <span class="user-role" [class.admin]="isAdmin()" [class.librarian]="isLibrarian()" [class.student]="isStudent()">
+              {{ currentRole }}
+            </span>
+            <span class="user-email">{{ userEmail }}</span>
+          </span>
+          <a href="#" class="nav-link logout-link" (click)="logout(); $event.preventDefault()">
+            <span class="nav-icon">🚪</span> Logout
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main class="main">
+    <div class="view">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+  <footer class="footer">
+    <span>Library Management System — Angular + Spring Boot</span>
+    <span *ngIf="isLoggedIn" class="footer-user">
+      Logged in as <strong>{{ currentRole }}</strong>
+    </span>
+  </footer>
+</div>

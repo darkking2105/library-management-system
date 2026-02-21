@@ -1,0 +1,10 @@
+<div class="hero">
+  <h1>Library Management</h1>
+  <p>Manage books, students, and borrow records from one place.</p>
+  <div class="card">
+    <p class="card-title">Two-way binding</p>
+    <p style="margin: 0 0 0.75rem 0; color: var(--text-muted);">Edit the text below — the view updates as you type.</p>
+    <input type="text" [(ngModel)]="message" placeholder="Type something..." />
+    <p style="margin: 1rem 0 0 0; font-weight: 500;">{{ message || '(empty)' }}</p>
+  </div>
+</div>

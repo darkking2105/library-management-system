@@ -12,6 +12,7 @@ import com.LibraryManagement.SLM11.repository.BorrowRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 
@@ -77,6 +78,7 @@ public class BorrowService {
         return borrowRepository.findAll();
     }
 
+    @Transactional
     public void returnBook(Long id) {
         borrowRepository.findById(id).ifPresent(r -> {
             r.setReturned(true);

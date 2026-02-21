@@ -1,0 +1,24 @@
+<div class="card" style="max-width: 400px; margin: 2rem auto;">
+  <h2 class="card-title">Login</h2>
+  <p *ngIf="loginError" class="alert alert-error">{{ loginError }}</p>
+  <form (ngSubmit)="login()">
+    <div class="form-group" style="margin-bottom: 1rem;">
+      <label>Email</label>
+      <input type="email" [(ngModel)]="credentials.email" name="email" placeholder="admin@library.com" required />
+    </div>
+    <div class="form-group" style="margin-bottom: 1rem;">
+      <label>Password</label>
+      <input type="password" [(ngModel)]="credentials.password" name="password" placeholder="Password" required />
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="loginLoading">
+      {{ loginLoading ? 'Logging in...' : 'Login' }}
+    </button>
+  </form>
+  <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+    Demo: admin@library.com / admin123 &nbsp;|&nbsp; librarian@library.com / lib123
+  </p>
+  <p style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-muted);">
+    If login fails: ensure backend is running, then 
+    <a (click)="seedUsers(); $event.preventDefault()" href="#">Create default users</a> once, then login again.
+  </p>
+</div>

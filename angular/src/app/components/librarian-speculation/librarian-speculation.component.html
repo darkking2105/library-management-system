@@ -1,0 +1,36 @@
+<div class="card">
+  <h2 class="card-title">Librarian — Speculation (Reference Only)</h2>
+  <p *ngIf="apiError" class="alert alert-error">{{ apiError }}</p>
+  <p style="margin-bottom: 1rem; color: var(--text-muted);">
+    Mark books as "reference only" (speculation) to keep them in the library.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>ISBN</th>
+          <th>Reference Only</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let book of books">
+          <td>{{ book.id }}</td>
+          <td>{{ book.title }}</td>
+          <td>{{ book.author }}</td>
+          <td>{{ book.isbn }}</td>
+          <td>{{ book.referenceOnly ? 'Yes' : 'No' }}</td>
+          <td>
+            <button class="btn btn-primary" (click)="toggleSpeculation(book)">
+              {{ book.referenceOnly ? 'Allow Borrow' : 'Keep in Library' }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p *ngIf="books.length === 0" class="list-empty">No books yet.</p>
+</div>
